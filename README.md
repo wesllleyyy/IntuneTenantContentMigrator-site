@@ -1,3 +1,5 @@
 # ITCM public information site
 
-Static read-only website. Copy this directory only into a separate public Pages repository. There are no downloads or release archives here. The workspace graphic is an illustrative concept, not a screenshot of a real environment. Keep the application's source repository private. No actual tenant or organization data belongs here.
+Static GitHub Pages site for the Windows private preview. The three interface illustrations use synthetic data. The interactive walkthrough uses fixed examples and never authenticates or calls Graph. No public binaries, configuration files, analytics or app source are included.
+
+Preview locally with `python -m http.server 8000`. Keep the matrix and counts aligned with the application registry. Before publishing, verify search, both demo destinations, gallery zoom and mobile navigation. Check every new illustration for identifiable data.

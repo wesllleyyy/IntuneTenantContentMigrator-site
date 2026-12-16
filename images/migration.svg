@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="940" viewBox="0 0 1480 940" font-family="Segoe UI,Arial,sans-serif">
+<rect x="0" y="0" width="1480" height="940" rx="0" fill="#091323"/>
+<rect x="0" y="0" width="230" height="940" rx="0" fill="#101e32"/>
+<text x="22" y="54" font-size="23" fill="#eef5ff" font-weight="700">Intune Tenant</text>
+<text x="22" y="84" font-size="23" fill="#eef5ff" font-weight="700">Content Migrator</text>
+<text x="22" y="119" font-size="15" fill="#99b6dc" font-weight="600">MICROSOFT INTUNE</text>
+<rect x="10" y="169" width="210" height="56" rx="10" fill="#2456b8"/>
+<text x="30" y="205" font-size="21" fill="#eef5ff" font-weight="400">Migreren</text>
+<text x="30" y="274" font-size="21" fill="#eef5ff" font-weight="400">Tenantcatalogus</text>
+<text x="30" y="343" font-size="21" fill="#eef5ff" font-weight="400">Rapporten</text>
+<text x="30" y="412" font-size="21" fill="#eef5ff" font-weight="400">Technisch log</text>
+<text x="24" y="820" font-size="16" fill="#a8bcd8" font-weight="400">Authenticatie</text>
+<text x="24" y="851" font-size="19" fill="#eef5ff" font-weight="400">Microsoft Entra ID</text>
+<text x="24" y="904" font-size="17" fill="#a8bcd8" font-weight="400">5.0.0-preview.1</text>
+<text x="260" y="64" font-size="36" fill="#eef5ff" font-weight="700">Migreren</text>
+<text x="1130" y="60" font-size="22" fill="#60ebd2" font-weight="400">●  Bron geladen</text>
+<text x="260" y="112" font-size="20" fill="#b7c9e6" font-weight="400">1   Bron laden          →          2   Doeltenant(s) kiezen          →          3   Inhoud kiezen          →          4   Controleren</text>
+<rect x="256" y="150" width="1184" height="700" rx="10" fill="#122138"/>
+<text x="286" y="206" font-size="26" fill="#eef5ff" font-weight="600">1. Brontenant laden</text>
+<rect x="284" y="238" width="490" height="68" rx="10" fill="#091323"/>
+<text x="306" y="281" font-size="21" fill="#eef5ff" font-weight="400">[LAB]  Contoso Lab                                       ▾</text>
+<text x="286" y="359" font-size="19" fill="#c1d0ea" font-weight="400">Microsoft Entra ID   /   admin@example.invalid</text>
+<text x="286" y="430" font-size="22" fill="#eef5ff" font-weight="600">Win32-pakketbron</text>
+<text x="286" y="469" font-size="19" fill="#abc0df" font-weight="400">2 zoeklocaties</text>
+<rect x="286" y="517" width="255" height="52" rx="6" fill="#2762df"/>
+<text x="304" y="551" font-size="19" fill="#eef5ff" font-weight="400">Aanmelden en laden</text>
+<rect x="556" y="517" width="202" height="52" rx="6" fill="#243853"/>
+<text x="574" y="551" font-size="19" fill="#eef5ff" font-weight="400">Ander account</text>
+<text x="826" y="206" font-size="26" fill="#eef5ff" font-weight="600">2. Doeltenant(s) kiezen</text>
+<rect x="826" y="238" width="585" height="68" rx="10" fill="#193d69"/>
+<text x="850" y="281" font-size="21" fill="#eef5ff" font-weight="400">☑   Northwind</text>
+<text x="1290" y="281" font-size="21" fill="#eef5ff" font-weight="400">NW</text>
+<rect x="826" y="315" width="585" height="68" rx="10" fill="#0c182b"/>
+<text x="850" y="358" font-size="21" fill="#eef5ff" font-weight="400">☐   Fabrikam</text>
+<text x="1290" y="358" font-size="21" fill="#eef5ff" font-weight="400">FAB</text>
+<rect x="826" y="392" width="585" height="68" rx="10" fill="#0c182b"/>
+<text x="850" y="435" font-size="21" fill="#eef5ff" font-weight="400">☐   Adventure Works</text>
+<text x="1290" y="435" font-size="21" fill="#eef5ff" font-weight="400">ADV</text>
+<rect x="826" y="469" width="585" height="68" rx="10" fill="#0c182b"/>
+<text x="850" y="512" font-size="21" fill="#eef5ff" font-weight="400">☐   Litware</text>
+<text x="1290" y="512" font-size="21" fill="#eef5ff" font-weight="400">LIT</text>
+<text x="826" y="597" font-size="19" fill="#61e4cf" font-weight="400">1 doeltenant geselecteerd</text>
+<text x="286" y="680" font-size="26" fill="#eef5ff" font-weight="600">3. Inhoud kiezen</text>
+<rect x="286" y="725" width="255" height="52" rx="6" fill="#243853"/>
+<text x="304" y="759" font-size="19" fill="#eef5ff" font-weight="400">Apps</text>
+<rect x="560" y="725" width="255" height="52" rx="6" fill="#243853"/>
+<text x="578" y="759" font-size="19" fill="#eef5ff" font-weight="400">Platform scripts</text>
+<rect x="834" y="725" width="255" height="52" rx="6" fill="#243853"/>
+<text x="852" y="759" font-size="19" fill="#eef5ff" font-weight="400">Remediations</text>
+<rect x="1108" y="725" width="255" height="52" rx="6" fill="#2762df"/>
+<text x="1126" y="759" font-size="19" fill="#eef5ff" font-weight="400">Configuratie</text>
+<text x="262" y="908" font-size="19" fill="#adc4de" font-weight="400">Assignments uit     •     Bestaande objecten standaard overslaan</text>
+<text x="1200" y="908" font-size="17" fill="#8db6ff" font-weight="600">VOORBEELD</text>
+</svg>
