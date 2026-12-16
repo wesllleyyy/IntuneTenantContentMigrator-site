@@ -123,3 +123,9 @@ summary{gap:8px;font-size:15px}.tag{font-size:12px;padding:4px 9px}
 .actions a,.actions button{padding:11px 13px;font-size:14px;gap:8px}.change{gap:10px}
 }
 @media(max-width:410px){.hero small{display:block}.tabs button{font-size:12px;padding:10px 3px}.stats .wrap>div{font-size:13px}.picker,.plan{padding:15px}.actions{gap:7px}.actions a{padding:9px 10px}.badge i{display:none}}
+
+#objects{margin-top:28px}
+#rows h4{color:#a6c8ff;margin:20px 0 4px;font-size:16px}
+#rows .planrow{padding:7px 0;font-size:15px}
+.planrow span{flex-shrink:0}
+@media(max-width:480px){.route span{padding:10px}.planrow{flex-wrap:wrap}}

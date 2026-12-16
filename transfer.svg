@@ -19,11 +19,11 @@
 </g>
 </defs>
 <rect width="600" height="435" fill="url(#grid)" mask="url(#v)"/>
-<g fill="none" stroke="#67a2fa" opacity=".5"><path d="M38 169 125 124 201 163M350 303 472 366 558 322M61 300 224 384 322 333" stroke-dasharray="3 5"/><circle cx="125" cy="124" r="4"/><circle cx="472" cy="366" r="4"/></g>
-<path d="M163 142C217 28 383 28 437 142" stroke="url(#route)" stroke-width="2" fill="none" stroke-dasharray="5 6"/>
-<path d="m423 136 15 9 2-17" stroke="#65f7ce" stroke-width="3" fill="none" stroke-linecap="round"/>
-<g transform="translate(300 61)"><circle r="30" fill="#3265e6" filter="url(#blur)" opacity=".65"/><rect x="-24" y="-24" width="48" height="48" rx="14" fill="#152749" stroke="#6b9cff"/><path d="M-10 0H10m-7-7 7 7-7 7" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-<use href="#stack" x="146" y="204" color="#336dff"/><use href="#stack" x="454" y="204" color="#10b6a2"/>
-<path d="M246 230H354" stroke="url(#route)" stroke-width="2" stroke-dasharray="3 6"/><path d="m288 223 7 7-7 7m12-14 7 7-7 7m12-14 7 7-7 7" stroke="#caf9ff" stroke-width="2.5" fill="#0b1222"/>
-<g text-anchor="middle" font-family="monospace" font-size="13" letter-spacing="2"><text x="146" y="389" fill="#93b9ff">SOURCE</text><text x="454" y="389" fill="#66efd5">DESTINATION</text></g>
+<path d="M206 218H373 M266 218C315 218 290 74 350 74H373 M266 218C315 218 290 362 350 362H373" fill="none" stroke="url(#route)" stroke-width="3" stroke-dasharray="6 5"/>
+<circle cx="266" cy="218" r="6" fill="#8fc8ff"/>
+<use href="#stack" transform="translate(113 185) scale(.9)" color="#336dff"/>
+<text x="113" y="353" text-anchor="middle" fill="#9bc1ff" font-family="monospace" font-size="18">CONTOSO LAB</text>
+<g transform="translate(0 74)"><path d="M364 -8L373 0 364 8" stroke="#67f4dc" stroke-width="3" fill="none"/><use href="#stack" transform="translate(451 -20) scale(.56)" color="#10b6a2"/><text x="533" y="6" font-family="monospace" fill="#75f9e1" font-size="20">NW</text></g>
+<g transform="translate(0 218)"><path d="M364 -8L373 0 364 8" stroke="#67f4dc" stroke-width="3" fill="none"/><use href="#stack" transform="translate(451 -20) scale(.56)" color="#10b6a2"/><text x="533" y="6" font-family="monospace" fill="#75f9e1" font-size="20">FAB</text></g>
+<g transform="translate(0 362)"><path d="M364 -8L373 0 364 8" stroke="#67f4dc" stroke-width="3" fill="none"/><use href="#stack" transform="translate(451 -20) scale(.56)" color="#10b6a2"/><text x="533" y="6" font-family="monospace" fill="#75f9e1" font-size="20">ADV</text></g>
 </svg>

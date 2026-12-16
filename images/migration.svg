@@ -30,16 +30,16 @@
 <rect x="826" y="238" width="585" height="68" rx="10" fill="#193d69"/>
 <text x="850" y="281" font-size="21" fill="#eef5ff" font-weight="400">☑   Northwind</text>
 <text x="1290" y="281" font-size="21" fill="#eef5ff" font-weight="400">NW</text>
-<rect x="826" y="315" width="585" height="68" rx="10" fill="#0c182b"/>
-<text x="850" y="358" font-size="21" fill="#eef5ff" font-weight="400">☐   Fabrikam</text>
+<rect x="826" y="315" width="585" height="68" rx="10" fill="#193d69"/>
+<text x="850" y="358" font-size="21" fill="#eef5ff" font-weight="400">☑   Fabrikam</text>
 <text x="1290" y="358" font-size="21" fill="#eef5ff" font-weight="400">FAB</text>
-<rect x="826" y="392" width="585" height="68" rx="10" fill="#0c182b"/>
-<text x="850" y="435" font-size="21" fill="#eef5ff" font-weight="400">☐   Adventure Works</text>
+<rect x="826" y="392" width="585" height="68" rx="10" fill="#193d69"/>
+<text x="850" y="435" font-size="21" fill="#eef5ff" font-weight="400">☑   Adventure Works</text>
 <text x="1290" y="435" font-size="21" fill="#eef5ff" font-weight="400">ADV</text>
 <rect x="826" y="469" width="585" height="68" rx="10" fill="#0c182b"/>
 <text x="850" y="512" font-size="21" fill="#eef5ff" font-weight="400">☐   Litware</text>
 <text x="1290" y="512" font-size="21" fill="#eef5ff" font-weight="400">LIT</text>
-<text x="826" y="597" font-size="19" fill="#61e4cf" font-weight="400">1 doeltenant geselecteerd</text>
+<text x="826" y="597" font-size="19" fill="#61e4cf" font-weight="400">3 doeltenants geselecteerd</text>
 <text x="286" y="680" font-size="26" fill="#eef5ff" font-weight="600">3. Inhoud kiezen</text>
 <rect x="286" y="725" width="255" height="52" rx="6" fill="#243853"/>
 <text x="304" y="759" font-size="19" fill="#eef5ff" font-weight="400">Apps</text>

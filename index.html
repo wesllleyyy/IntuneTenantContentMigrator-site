@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore Intune Tenant Content Migrator for Windows. Try a simulated tenant migration, inspect the interface and check support for 30 configuration types.">
+<meta name="description" content="Copy Intune apps, scripts and policies from one source to multiple customer tenants in one MSP batch. Try the interactive demo and check support for 30 configuration types.">
 <meta name="theme-color" content="#090f1d">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>ITCM — Intune Tenant Content Migrator</title>
+<title>ITCM — Multi-tenant Intune migration for MSPs</title>
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 </head>
@@ -19,13 +19,13 @@
 </nav></header>
 <main id="main">
 <div class="sky"><section class="wrap hero">
-<div><div class="eyebrow">Intune Tenant Content Migrator</div>
-<h1>Move Intune content<br><em>between tenants.</em></h1>
-<p>Copy apps, scripts and policies to another tenant or create a test copy in place. Check names and dependencies before you write. Assignments stay off.</p>
-<div class="actions"><a class="primary" href="#workflow"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5L14 8 3 14.5Z" fill="currentColor"/></svg>Try the demo</a><a href="#features">Check support <span>↘</span></a></div>
+<div><div class="eyebrow">Intune Tenant Content Migrator · For MSPs</div>
+<h1>One source.<br>Many tenants.<br><em>One batch.</em></h1>
+<p>Select your Intune apps, scripts and policies once. Copy them to multiple customer tenants in a single batch and review results for each customer. Assignments stay off.</p>
+<div class="actions"><a class="primary" href="#workflow"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5L14 8 3 14.5Z" fill="currentColor"/></svg>Try a multi-tenant batch</a><a href="#features">Check support <span>↘</span></a></div>
 <small>Windows desktop app <b>·</b> Microsoft Graph <b>·</b> Delegated access</small>
 </div>
-<img class="heroart" width="600" height="435" src="transfer.svg" alt="A new copy travels from a source tenant to a destination tenant.">
+<img class="heroart" width="600" height="435" src="transfer.svg" alt="One source tenant feeds three customer tenants in one batch.">
 </section></div>
 <div class="stats"><div class="wrap">
 <div><strong>30</strong>Configuration types</div><div><strong>7</strong>Stable types</div><div><strong>23</strong>Preview types</div><div><strong>0</strong>Assignments copied</div>
@@ -36,21 +36,26 @@
 <p>Illustrations of the Windows interface with fictional data. The desktop interface is in Dutch.</p>
 <div class="tabs" role="group" aria-label="Interface illustration">
 <button data-slide="0" aria-pressed="true">01 &nbsp; Tenants</button><button data-slide="1" aria-pressed="false">02 &nbsp; Profiles</button><button data-slide="2" aria-pressed="false">03 &nbsp; Reports</button></div>
-<figure><button id="enlarge" aria-label="Enlarge current illustration"><img id="shot" width="1480" height="940" src="images/migration.svg" alt="Contoso Lab selected as source and Northwind as destination"><span>Expand ↗</span></button>
-<figcaption><div><strong id="shotTitle">Choose the source and destination</strong><p id="caption" aria-live="polite">Check the signed-in account and select the tenants that should receive a copy.</p></div><div class="arrows"><button id="prev" aria-label="Previous illustration">←</button><button id="next" aria-label="Next illustration">→</button></div></figcaption></figure>
+<figure><button id="enlarge" aria-label="Enlarge current illustration"><img id="shot" width="1480" height="940" src="images/migration.svg" alt="Contoso Lab as source with Northwind, Fabrikam and Adventure Works selected"><span>Expand ↗</span></button>
+<figcaption><div><strong id="shotTitle">Choose one source and multiple customers</strong><p id="caption" aria-live="polite">Check the signed-in account and select the tenants that should receive a copy.</p></div><div class="arrows"><button id="prev" aria-label="Previous illustration">←</button><button id="next" aria-label="Next illustration">→</button></div></figcaption></figure>
 <dialog id="viewer" aria-label="Expanded illustration"><button id="close" aria-label="Close illustration">Close ×</button><div><img id="large" alt=""></div></dialog>
 </section>
 <div class="band"><section class="block wrap" id="workflow">
-<div class="eyebrow">Interactive demo</div><h2>Plan a sample migration</h2><p>Choose content and a destination. This simulation runs in your browser without signing in or contacting Microsoft Graph.</p>
+<div class="eyebrow">Interactive demo</div><h2>Try a multi-tenant migration</h2><p>Start with three objects and three customers. ITCM processes the selected tenants one at a time in a single batch. This browser simulation never connects to Microsoft Graph.</p>
 <div class="sim">
-<div class="picker"><label for="destination">Destination</label><select id="destination"><option value="NW">Northwind · Another tenant</option><option value="LAB">Contoso Lab · Same tenant</option></select>
-<fieldset><legend>Source · Contoso Lab</legend>
+<div class="picker"><fieldset id="destinations"><legend>Customer tenants</legend>
+<label><input type="checkbox" checked value="NW"> Northwind</label>
+<label><input type="checkbox" checked value="FAB"> Fabrikam</label>
+<label><input type="checkbox" checked value="ADV"> Adventure Works</label>
+<label><input type="checkbox" value="LAB"> Contoso Lab · Same tenant</label>
+</fieldset>
+<fieldset id="objects"><legend>Source content · Contoso Lab</legend>
 <label><input type="checkbox" checked value="0"> <span>Windows baseline<small>Endpoint Security</small></span></label>
 <label><input type="checkbox" checked value="1"> <span>Company browser<small>Win32 application</small></span></label>
 <label><input type="checkbox" checked value="2"> <span>Device inventory<small>Inventory policy · Preview</small></span></label>
 </fieldset></div>
-<div class="plan"><div class="route"><span>LAB</span><div></div><span id="target">NW</span></div>
-<h3 id="planTitle">Review new names</h3><div id="rows" aria-live="polite"></div><p id="note"></p>
+<div class="plan"><div class="route"><span>LAB</span><div></div><span id="target">3 tenants</span></div>
+<h3 id="planTitle">Batch overview</h3><div id="rows" aria-live="polite"></div><p id="note"></p>
 <div class="actions"><button id="advance" class="primary">Review plan →</button><button id="reset">Reset</button></div></div>
 </div>
 </section></div>

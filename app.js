@@ -11,7 +11,7 @@ document.addEventListener('keydown',e=>{
 });
 
 const screens=[
-  ['migration','Choose the source and destination','Check the signed-in account and select the tenants that should receive a copy.','Contoso Lab selected as source and Northwind as destination'],
+  ['migration','Choose one source and multiple customers','Check the signed-in account and select the tenants that should receive a copy.','Contoso Lab as source with Northwind, Fabrikam and Adventure Works selected'],
   ['profiles','Select configuration profiles','Compare platforms and setting counts before reviewing the proposed copies.','Two Windows profiles selected in the configuration list'],
   ['reports','Inspect the batch results','Filter failed actions and inspect the server message. The error in this example is fictional.','Report with one successful import and one example HTTP 400 error']
 ];
@@ -41,32 +41,51 @@ $('viewer').onclick=e=>{if(e.target===$('viewer'))$('viewer').close();};
 const objects=['Windows baseline','Company browser','Device inventory'];
 let phase=0;
 const checks=[...document.querySelectorAll('.picker input')];
+const selected=id=>[...$(id).querySelectorAll('input:checked')];
 function plan(step) {
   phase=step;
-  const code=$('destination').value;
-  $('target').textContent=code;
-  const chosen=checks.filter(c=>c.checked).map(c=>Number(c.value));
-  $('planTitle').textContent=['Review new names','Confirm the sample plan','Simulated results'][step];
+  const targets=selected('destinations'), chosen=selected('objects').map(c=>Number(c.value));
+  const total=targets.length*chosen.length;
+  const count=(n,unit)=>n+' '+unit+(n===1?'':'s');
+  $('target').textContent=count(targets.length,'tenant');
+  $('planTitle').textContent=step===2?'Simulated results':step===1?'Confirm '+count(total,'import'):count(chosen.length,'object')+' × '+count(targets.length,'tenant')+' = '+count(total,'import');
   $('rows').replaceChildren();
-  for(const i of chosen){
-    const row=document.createElement('div'), label=document.createElement('span');
-    row.className='planrow';
-    row.textContent=code+' · '+objects[i]+(code==='LAB'?' (Copy)':'');
-    label.textContent=['New copy','Unassigned',i===2?'Review':'Imported'][step];
-    if(step===2 && i===2)label.className='warn';
-    row.append(label);$('rows').append(row);
+  let reviews=0;
+  for(const input of targets){
+    if(!chosen.length) break;
+    const code=input.value;
+    const heading=document.createElement('h4');
+    heading.textContent=input.parentElement.textContent.trim();
+    $('rows').append(heading);
+    for(const i of chosen){
+      const row=document.createElement('div'), label=document.createElement('span');
+      row.className='planrow';
+      row.textContent=code+' · '+objects[i]+(code==='LAB'?' (Copy)':'');
+      const review=i===2 && code==='FAB';
+      if(review)reviews++;
+      label.textContent=['New copy','Unassigned',review?'Review':'Imported'][step];
+      if(step===2 && review)label.className='warn';
+      row.append(label);$('rows').append(row);
+    }
   }
-  $('note').textContent=!chosen.length?'Select at least one object.':[
-    'Assignments stay off. Changing the selection resets the plan.',
-    chosen.length+' selected. Check the names above. This example assumes all dependencies are available.',
-    chosen.includes(2)?'Example mismatch: the destination returned fewer inventory settings. Inspect the new object before retrying.':'The simulated names and settings match. No tenant was changed.'
+  $('note').textContent=!targets.length?'Select at least one tenant.':!chosen.length?'Select at least one object.':[
+    'One batch. Assignments stay off. Changing the selection resets the plan.',
+    'Check each destination and name. This example assumes all dependencies are available.',
+    reviews?(total-reviews)+' imported, 1 to review. Fabrikam returned fewer inventory settings than expected. Inspect that copy before retrying.':count(total,'import')+' completed in the simulation. No tenant was changed.'
   ][step];
-  $('advance').disabled=!chosen.length;
-  $('advance').textContent=['Review plan →','Simulate import →','Edit selection'][step];
+  $('advance').disabled=!total;
+  $('advance').textContent=['Review plan →','Simulate batch →','Edit selection'][step];
 }
-checks.concat($('destination')).forEach(input=>input.onchange=()=>plan(0));
+checks.forEach(input=>input.onchange=()=>{
+  if(input.checked && input.closest('#destinations')){
+    for(const other of selected('destinations')){
+      if((input.value==='LAB')!==(other.value==='LAB'))other.checked=false;
+    }
+  }
+  plan(0);
+});
 $('advance').onclick=()=>plan((phase+1)%3);
-$('reset').onclick=()=>{checks.forEach(c=>c.checked=true);$('destination').selectedIndex=0;plan(0);};
+$('reset').onclick=()=>{checks.forEach(c=>c.checked=c.defaultChecked);plan(0);};
 plan(0);
 
 const types=[

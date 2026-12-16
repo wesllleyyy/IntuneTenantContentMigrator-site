@@ -58,7 +58,7 @@
 <text x="1090" y="662" font-size="20" fill="#eef5ff" font-weight="400">7</text>
 <text x="1220" y="662" font-size="20" fill="#63edce" font-weight="400">Ondersteund</text>
 <text x="286" y="747" font-size="26" fill="#eef5ff" font-weight="600">4. Controleren en starten</text>
-<text x="286" y="800" font-size="20" fill="#b9cfef" font-weight="400">2 objecten    /    1 doeltenant</text>
+<text x="286" y="800" font-size="20" fill="#b9cfef" font-weight="400">2 objecten    /    3 doeltenants</text>
 <rect x="1090" y="753" width="309" height="52" rx="6" fill="#2762df"/>
 <text x="1108" y="787" font-size="19" fill="#eef5ff" font-weight="400">Selectie controleren</text>
 <text x="262" y="908" font-size="19" fill="#adc4de" font-weight="400">Assignments uit     •     Bestaande objecten standaard overslaan</text>
