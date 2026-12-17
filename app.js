@@ -20,12 +20,13 @@ const tabs=[...document.querySelectorAll('[data-slide]')];
 function show(n){
   slide=(n+screens.length)%screens.length;
   const [file,title,description,alt]=screens[slide];
-  $('shot').src='images/'+file+'.svg';
+  $('shot').src=(dutch?'images/':'images/en/')+file+'.svg';
   $('shot').alt=tr(alt);
   $('shotTitle').textContent=tr(title);
   $('caption').textContent=tr(description);
   tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===slide)));
 }
+show(0);
 tabs.forEach((b,i)=>b.onclick=()=>show(i));
 $('prev').onclick=()=>show(slide-1);
 $('next').onclick=()=>show(slide+1);
