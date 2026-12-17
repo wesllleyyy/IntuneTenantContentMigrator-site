@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>ITCM — Multi-tenant Intune migration for MSPs</title>
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<script src="preferences.js" defer></script><script src="app.js" defer></script>
 </head>
 <body id="home">
 <a href="#main" class="skip">Skip to content</a>
@@ -16,7 +16,7 @@
 <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
 <div id="links"><a href="#interface">Interface</a><a href="#workflow">Demo</a><a href="#features">Support matrix</a><a href="#status">Roadmap</a><a href="#changes">Changelog</a></div>
 <a class="badge" href="#status"><i></i>Private preview</a>
-</nav></header>
+<div class="prefs"><button id="language" lang="nl" aria-label="Nederlands">NL</button><button id="theme" aria-label="Light mode">☀</button></div></nav></header>
 <main id="main">
 <div class="sky"><section class="wrap hero">
 <div><div class="eyebrow">Intune Tenant Content Migrator · For MSPs</div>
@@ -33,7 +33,7 @@
 <noscript>Enable JavaScript for the demo, gallery controls and support matrix.</noscript>
 <section class="wrap block" id="interface">
 <div class="eyebrow">Inside the app</div><h2>See the migration workspace</h2>
-<p>Illustrations of the Windows interface with fictional data. The desktop interface is in Dutch.</p>
+<p>Illustrations of the Windows interface with fictional data. These examples use the Dutch interface.</p>
 <div class="tabs" role="group" aria-label="Interface illustration">
 <button data-slide="0" aria-pressed="true">01 &nbsp; Tenants</button><button data-slide="1" aria-pressed="false">02 &nbsp; Profiles</button><button data-slide="2" aria-pressed="false">03 &nbsp; Reports</button></div>
 <figure><button id="enlarge" aria-label="Enlarge current illustration"><img id="shot" width="1480" height="940" src="images/migration.svg" alt="Contoso Lab as source with Northwind, Fabrikam and Adventure Works selected"><span>Expand ↗</span></button>
@@ -69,9 +69,10 @@
 <div class="band"><section class="wrap block" id="status">
 <div class="eyebrow">Development roadmap</div><h2>Private preview 5.0</h2>
 <p>The Windows app is in private testing. There is no public download or release date.</p>
-<div class="steps"><article><small>01 &nbsp; Complete</small><h3>Offline checks</h3><p>Windows checks cover nine WPF windows, the existing unit suite and simulated export and import for all 23 preview types.</p></article>
+<div class="steps"><article><small>01 &nbsp; Complete</small><h3>Offline checks</h3><p>Windows checks cover ten WPF windows, the existing unit suite and simulated export and import for all 23 preview types.</p></article>
 <article><small>02 &nbsp; Next</small><h3>Live Intune testing</h3><p>Verify permissions, returned settings, cross-tenant references and recovery in test tenants. Check existing workflows for regressions.</p></article>
 <article><small>03 &nbsp; Planned</small><h3>Review each type</h3><p>Use live results to decide which types can move to Stable. Document remaining limits for each supported platform.</p></article></div>
+<div class="change"><small>In development</small><div><h3>Read-only drift detection</h3><p>Compare a reference tenant with multiple customers. Review individual differences and record temporary exceptions for specific values. Rescan after manual fixes.</p></div></div>
 </section></div>
 <section class="wrap block" id="changes"><div class="eyebrow">Changelog</div><h2>What changed in v5</h2>
 <div class="change"><small>Latest changes</small><div><h3>Verify new preview objects</h3><p>ITCM reads back submitted fields and flags differences for review. It checks dependency IDs per destination and stops when a required reference is ambiguous.</p></div></div>

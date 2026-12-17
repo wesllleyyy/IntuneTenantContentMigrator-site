@@ -129,3 +129,22 @@ summary{gap:8px;font-size:15px}.tag{font-size:12px;padding:4px 9px}
 #rows .planrow{padding:7px 0;font-size:15px}
 .planrow span{flex-shrink:0}
 @media(max-width:480px){.route span{padding:10px}.planrow{flex-wrap:wrap}}
+.prefs{display:flex;gap:6px;align-items:center}
+.prefs button{font-size:14px;width:40px;height:38px;padding:0}
+#theme{font-size:21px}
+@media(max-width:1100px){nav .badge{display:none}nav #links{gap:14px}}
+@media(max-width:780px){.prefs{margin-left:auto}nav{gap:8px}nav #links.open{gap:0}}
+@media(max-width:350px){.prefs button{width:34px}.brand{gap:4px}#menu{padding:6px 8px}}
+:root[data-theme=light]{color-scheme:light;--bg:#f7faff;--panel:white;--edge:#cad8e8;--text:#102343;--dim:#405573;--mint:#006e65;--blue:#2456ae}
+[data-theme=light] :is(header,#links,.plan,button,input,select,.actions a,dialog){background:white;color:var(--text);border-color:var(--edge)}
+[data-theme=light] .sky{background:radial-gradient(ellipse at 75% 40%,#d1e6ff,transparent 58%),linear-gradient(120deg,#fff,#eaf5ff)}
+[data-theme=light] .heroart{background:radial-gradient(ellipse at 60% 52%,#142f52,#091526);border-radius:24px}
+[data-theme=light] :is(.stats,.band,fieldset label:has(:checked),.route span){background:#ebf3ff;color:var(--text);border-color:#9bbce7}
+[data-theme=light] :is(.badge,.stable.tag,button[aria-pressed=true],.route span:last-child){background:#dbf7ef;color:#006653;border-color:#86c9bd}
+[data-theme=light] :is(button,.actions a):hover{background:#dcecff;color:#143a69}
+[data-theme=light] .actions .primary{background:#006c61;color:white}
+[data-theme=light] .actions .primary:hover{background:#07564f}
+[data-theme=light] .tag:not(.stable){background:#fff1cf;color:#794604;border-color:#e5c27e}
+[data-theme=light] .planrow .warn{color:#8c4a00}
+[data-theme=light] #rows h4,[data-theme=light] .steps article:last-child small{color:#284974}
+[data-theme=light] input::placeholder{color:#596d89}

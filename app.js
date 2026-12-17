@@ -21,9 +21,9 @@ function show(n){
   slide=(n+screens.length)%screens.length;
   const [file,title,description,alt]=screens[slide];
   $('shot').src='images/'+file+'.svg';
-  $('shot').alt=alt;
-  $('shotTitle').textContent=title;
-  $('caption').textContent=description;
+  $('shot').alt=tr(alt);
+  $('shotTitle').textContent=tr(title);
+  $('caption').textContent=tr(description);
   tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===slide)));
 }
 tabs.forEach((b,i)=>b.onclick=()=>show(i));
@@ -46,9 +46,9 @@ function plan(step) {
   phase=step;
   const targets=selected('destinations'), chosen=selected('objects').map(c=>Number(c.value));
   const total=targets.length*chosen.length;
-  const count=(n,unit)=>n+' '+unit+(n===1?'':'s');
+  const count=(n,unit)=>n+' '+unit+(n===1?'':dutch&&unit==='object'?'en':'s');
   $('target').textContent=count(targets.length,'tenant');
-  $('planTitle').textContent=step===2?'Simulated results':step===1?'Confirm '+count(total,'import'):count(chosen.length,'object')+' × '+count(targets.length,'tenant')+' = '+count(total,'import');
+  $('planTitle').textContent=step===2?tr('Simulated results'):step===1?(dutch?'Bevestig ':'Confirm ')+count(total,'import'):count(chosen.length,'object')+' × '+count(targets.length,'tenant')+' = '+count(total,'import');
   $('rows').replaceChildren();
   let reviews=0;
   for(const input of targets){
@@ -60,10 +60,10 @@ function plan(step) {
     for(const i of chosen){
       const row=document.createElement('div'), label=document.createElement('span');
       row.className='planrow';
-      row.textContent=code+' · '+objects[i]+(code==='LAB'?' (Copy)':'');
+      row.textContent=code+' · '+tr(objects[i])+(code==='LAB'?(dutch?' (Kopie)':' (Copy)'):'');
       const review=i===2 && code==='FAB';
       if(review)reviews++;
-      label.textContent=['New copy','Unassigned',review?'Review':'Imported'][step];
+      label.textContent=tr(['New copy','Unassigned',review?'Review':'Imported'][step]);
       if(step===2 && review)label.className='warn';
       row.append(label);$('rows').append(row);
     }
@@ -73,8 +73,10 @@ function plan(step) {
     'Check each destination and name. This example assumes all dependencies are available.',
     reviews?(total-reviews)+' imported, 1 to review. Fabrikam returned fewer inventory settings than expected. Inspect that copy before retrying.':count(total,'import')+' completed in the simulation. No tenant was changed.'
   ][step];
+  $('note').textContent=tr($('note').textContent);
+  if(dutch&&step===2)$('note').textContent=reviews?(total-reviews)+' geïmporteerd, 1 te controleren. Fabrikam gaf minder inventarisinstellingen terug. Controleer deze kopie vóór een nieuwe poging.':count(total,'import')+' gesimuleerd. Er is geen tenant gewijzigd.';
   $('advance').disabled=!total;
-  $('advance').textContent=['Review plan →','Simulate batch →','Edit selection'][step];
+  $('advance').textContent=tr(['Review plan →','Simulate batch →','Edit selection'][step]);
 }
 checks.forEach(input=>input.onchange=()=>{
   if(input.checked && input.closest('#destinations')){
@@ -125,20 +127,20 @@ const filters=[...document.querySelectorAll('.filters button')];
 function render(){
   const query=$('query').value.toLowerCase().trim();
   const matches=types.filter(([title,desc,level='Preview'])=>
-    (filter==='All'||level===filter) && (title+' '+desc).toLowerCase().includes(query));
+    (filter==='All'||level===filter) && (title+' '+desc+' '+tr(desc)).toLowerCase().includes(query));
   const shown=expanded||query||filter!=='All'?matches:matches.slice(0,8);
   $('matrix').replaceChildren();
   for (const [title,desc,level='Preview'] of shown) {
     const d=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('p'),tag=document.createElement('span');
-    s.textContent=title;tag.className='tag '+level.toLowerCase();tag.textContent=level;
-    p.textContent=desc;s.append(tag);d.append(s,p);$('matrix').append(d);
+    s.textContent=tr(title);tag.className='tag '+level.toLowerCase();tag.textContent=tr(level);
+    p.textContent=tr(desc);s.append(tag);d.append(s,p);$('matrix').append(d);
   }
-  $('count').textContent=matches.length?'Showing '+shown.length+' of '+matches.length+' types':'No matches. Try another term or select All.';
+  $('count').textContent=matches.length?(dutch?shown.length+' van '+matches.length+' typen':'Showing '+shown.length+' of '+matches.length+' types'):tr('No matches. Try another term or select All.');
   $('more').hidden=!!query||filter!=='All';
-  $('more').textContent=expanded?'Show fewer types ↑':'Show all 30 types ↓';
+  $('more').textContent=tr(expanded?'Show fewer types ↑':'Show all 30 types ↓');
 }
 filters.forEach(b=>b.onclick=()=>{
-  filter=b.textContent;expanded=false;
+  filter=['All','Stable','Preview'][filters.indexOf(b)];expanded=false;
   filters.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();
 });
 $('query').oninput=()=>{expanded=false;render();};
@@ -148,3 +150,8 @@ $('more').onclick=()=>{
   else $('matrix').children[8].querySelector('summary').focus();
 };
 render();
+language.onclick=()=>{
+  dutch=!dutch;
+  savePreference('language',dutch?'nl':'en');
+  applyLanguage();show(slide);plan(phase);render();
+};
